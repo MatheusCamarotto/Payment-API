@@ -12,7 +12,7 @@ class Pix():
             há a necessidade de simular o pagamento com informações, como o id
             do banco e código qr do pagamento da instituição.
         """
-        bank_payment_id = uuid.uuid4()
+        bank_payment_id = str(uuid.uuid4())
 
         #qr code
         hash_payment = f'hash payment_{bank_payment_id}'
