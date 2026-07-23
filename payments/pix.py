@@ -22,5 +22,5 @@ class Pix():
 
         return {
             'bank_payment_id': bank_payment_id,
-            'qr_code_path': f"static/img/qrcode_payment_{bank_payment_id}"  
+            'qr_code_path': f"qrcode_payment_{bank_payment_id}"  
         }
