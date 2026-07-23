@@ -48,7 +48,14 @@ def pix_confirmation():
 #Visualização para user
 @app.route('/payments/pix/<int:payment_id>', methods=['GET'])
 def payment_pix_page(payment_id):
-    return render_template('payment.html') #sempre utilizar o nome da pasta templates
+    payment = Payment.query.get(payment_id)
+
+    """Tornando as informações da tela, dados dinâmicos, que mudam de acordo com cada pagamento
+        host = é a url de acesso do servidor
+        qr_code = o caminho da imagem
+    """
+    print(payment.qr_code)
+    return render_template('payment.html', payment_id=payment.id, value=payment.value, host="http://127.0.0.1:5000", qr_code=payment.qr_code) #sempre utilizar o nome da pasta templates
 
 if __name__ == "__main__":
     app.run(debug=True)
