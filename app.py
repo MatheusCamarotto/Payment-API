@@ -45,6 +45,22 @@ def get_image(file_name):
 #Confirmação de pix, webhook
 @app.route('/payments/pix/confirmation', methods=['POST'])
 def pix_confirmation():
+    data = request.get_json()
+
+    #validations
+    if "bank_payment_id" not in data and "value" not in data:
+        return jsonify({"message": "Invalid payment data"}), 400
+    
+    payment = Payment.query.filter_by(bank_payment_id=data.get("bank_payment_id")).first() #filter_by por que esperamos que o id validade seja o id da instituição financeira e não o id do meu banco de dados
+
+    if not payment or payment.paid:
+        return jsonify({"message": "Payment not found"}), 404
+
+    if data.get('value') != payment.value:
+        return jsonify({"message": "Invalid payment data"}), 400
+
+    payment.paid = True
+    db.session.commit()
     return jsonify({"message": "The payment has been confirmed"})
 
 #Visualização para user
