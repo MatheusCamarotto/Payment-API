@@ -48,7 +48,7 @@ def pix_confirmation():
 #Visualização para user
 @app.route('/payments/pix/<int:payment_id>', methods=['GET'])
 def payment_pix_page(payment_id):
-    return 'pagamento pix'
+    return render_template('payment.html') #sempre utilizar o nome da pasta templates
 
 if __name__ == "__main__":
     app.run(debug=True)
