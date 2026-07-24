@@ -67,7 +67,7 @@
       });
       //lógica para mostrar notificação disparada pelo .emit apenas para quem esta interessado na comunicação
       socket.on('Payment-confirmed-{{payment_id}}', function() {
-        console.log('Pagamento confirmado');
+        console.log('Pagamento confirmado')
         location.reload();
       })
     </script>
