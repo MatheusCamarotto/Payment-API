@@ -68,8 +68,8 @@ def pix_confirmation():
 @app.route('/payments/pix/<int:payment_id>', methods=['GET'])
 def payment_pix_page(payment_id):
     payment = Payment.query.get(payment_id)
-    if payment is None:
-        return jsonify({"message": "Não há um pagamento com esse idenficador."})
+    if not payment:
+        return render_template('404.html')
     """Tornando as informações da tela, dados dinâmicos, que mudam de acordo com cada pagamento
         host = é a url de acesso do servidor
         qr_code = o caminho da imagem
@@ -85,6 +85,10 @@ def payment_pix_page(payment_id):
 @socketio.on('connect') #vai esperar um evento, e precisa passar o evento que é esperado
 def handle_connect():
     print("Client connected to the server")
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    print("Client has disconnect to the server")
 
 if __name__ == "__main__":
     socketio.run(app, debug=True)
