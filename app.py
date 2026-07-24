@@ -61,6 +61,7 @@ def pix_confirmation():
 
     payment.paid = True
     db.session.commit()
+    socketio.emit(f'Payment-confirmed-{payment.id}') #emite notificação para todos clients conectados
     return jsonify({"message": "The payment has been confirmed"})
 
 #Visualização para user
@@ -73,6 +74,8 @@ def payment_pix_page(payment_id):
         host = é a url de acesso do servidor
         qr_code = o caminho da imagem
     """
+    if payment.paid:
+        return render_template('confirmed_payment.html', payment_id=payment_id, value=payment.value)
     return render_template('payment.html', payment_id=payment.id, value=payment.value, host="http://127.0.0.1:5000", qr_code=payment.qr_code) #sempre utilizar o nome da pasta templates
 
 #websockets

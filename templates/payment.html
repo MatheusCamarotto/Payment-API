@@ -64,6 +64,11 @@
       var socket = io.connect('{{host}}'); //url definido no app
       socket.on('connect', function() {
         console.log("Websocket connected")
+      });
+      //lógica para mostrar notificação disparada pelo .emit apenas para quem esta interessado na comunicação
+      socket.on('Payment-confirmed-{{payment_id}}', function() {
+        console.log('Pagamento confirmado');
+        location.reload();
       })
     </script>
   </body>
